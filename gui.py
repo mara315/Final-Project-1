@@ -12,7 +12,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
-        Form.resize(250, 250)
+        Form.resize(250, 299)
         self.txtID = QtWidgets.QLineEdit(parent=Form)
         self.txtID.setGeometry(QtCore.QRect(50, 50, 161, 31))
         self.txtID.setMaximumSize(QtCore.QSize(250, 250))
@@ -42,6 +42,10 @@ class Ui_Form(object):
         self.lblMessage.setGeometry(QtCore.QRect(100, 220, 55, 16))
         self.lblMessage.setText("")
         self.lblMessage.setObjectName("lblMessage")
+        self.lblErrorMessage = QtWidgets.QLabel(parent=Form)
+        self.lblErrorMessage.setGeometry(QtCore.QRect(30, 225, 201, 41))
+        self.lblErrorMessage.setText("")
+        self.lblErrorMessage.setObjectName("lblErrorMessage")
 
         self.retranslateUi(Form)
         QtCore.QMetaObject.connectSlotsByName(Form)

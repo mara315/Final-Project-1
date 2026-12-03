@@ -1,1 +1,80 @@
+import sys
+
+from PyQt6.QtWidgets import QApplication
+from PyQt6.QtWidgets import QWidget
+
+from gui import *
+
+from logic import Voting
+
+class Window(QWidget):
+    def __init__(self):
+        super().__init__()
+
+        self.ui = Ui_Form()
+        self.ui.setupUi(self)
+
+        self.manager = Voting()
+
+        self.ui.btnSubmit.clicked.connect(self.submit_vote)
+
+        self.display_results()
+
+    def submit_vote(self):
+        try:
+            voter_id = self.ui.txtID.text().strip()
+
+            if not self.manager.validate_id(voter_id):
+                self.ui.lblErrorMessage.setText('Enter valid ID')
+
+                self.ui.lblErrorMessage.setStyleSheet('color: red')
+
+                return
+
+            if self.ui.radJessica.isChecked():
+                candidate = 'Jessica'
+
+            if self.ui.radKwasi.isChecked():
+                candidate = 'Kwasi'
+
+            if self.ui.radLauren.isChecked():
+                candidate = 'Lauren'
+
+            else:
+                self.ui.lblErrorMessage.setText('Select a candidate')
+                self.ui.lblErrorMessage.setStyleSheet('color: red')
+
+                return
+
+            self.manager.save_vote(voter_id, candidate)
+
+            self.ui.lblErrorMessage.setText('Voter Submitted')
+            self.ui.lblErrorMessage.setStyleSheet('color: green')
+
+            self.display_results()
+
+        except:
+            self.ui.lblErrorMessage.setText('Error processing vote')
+            self.ui.lblErrorMessage.setStyleSheet('color: red')
+
+    def display_results(self):
+
+        results = self.manager.get_results()
+
+        self.ui.txtResults.setPlainText(
+            f'Jessica: {results['Jessica']}\n'
+            f'Kwasi: {results['Kwasi']}\n'
+            f'Lauren: {results['Lauren']}\n'
+            f'Total Votes: '
+            f'{sum(results.values())}'
+        )
+
+app = QApplication(sys.argv)
+
+window = Window()
+
+window.setWindowTitle('Voting Application')
+window.show()
+
+sys.exit(app.exec())
 
