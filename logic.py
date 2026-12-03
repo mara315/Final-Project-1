@@ -1,3 +1,5 @@
+# Used AI to get starter code for the save_vote and get_results functions.
+
 '''
 Voting logic
 '''

@@ -1,3 +1,5 @@
+# Used AI to get starter code for the submit_vote and display_results functions.
+
 import sys
 
 from PyQt6.QtWidgets import QApplication
