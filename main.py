@@ -61,7 +61,7 @@ class Window(QWidget):
 
         results = self.manager.get_results()
 
-        self.ui.txtResults.setPlainText(
+        self.ui.lblErrorMessage.setText(
             f'Jessica: {results['Jessica']}\n'
             f'Kwasi: {results['Kwasi']}\n'
             f'Lauren: {results['Lauren']}\n'
