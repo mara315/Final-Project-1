@@ -53,4 +53,31 @@ class Voting:
 
             writer.writerow([voter_id, candidate])
 
+    def get_results(self) -> dict:
+        '''
+        Returns voting results
+        '''
+
+        totals = {
+            'Lauren': 0,
+            'Kwasi': 0,
+            'Jessica': 0
+        }
+
+        if not os.path.exists(self._vote_file):
+            return totals
+
+        with open(self._vote_file, 'r') as file:
+            reader = csv.reader(file)
+
+            next(reader, None)
+
+            for row in reader:
+                candidate = row[1]
+
+                if candidate in totals:
+                    totals[candidate] += 1
+
+        return totals
+
     

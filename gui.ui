@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>250</width>
-    <height>250</height>
+    <height>299</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -127,6 +127,19 @@
      <y>220</y>
      <width>55</width>
      <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QLabel" name="lblErrorMessage">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>225</y>
+     <width>201</width>
+     <height>41</height>
     </rect>
    </property>
    <property name="text">
