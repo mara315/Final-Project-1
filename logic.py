@@ -69,13 +69,16 @@ class Voting:
         if not os.path.exists(self._vote_file):
             return totals
 
-        with open(self._vote_file, 'r') as file:
+        with open(self._vote_file, 'r', newline='') as file:
             reader = csv.reader(file)
 
             next(reader, None)
 
             for row in reader:
-                candidate = row[1]
+                if len(row) < 2:
+                    continue
+
+                candidate = row[1].strip()
 
                 if candidate in totals:
                     totals[candidate] += 1

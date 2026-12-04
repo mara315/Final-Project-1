@@ -1,5 +1,6 @@
 # Used AI to get starter code for the submit_vote and display_results functions.
-
+import csv
+import os.path
 import sys
 
 from PyQt6.QtWidgets import QApplication
@@ -60,15 +61,16 @@ class Window(QWidget):
             self.ui.lblErrorMessage.setStyleSheet('color: red')
 
     def display_results(self):
-
         results = self.manager.get_results()
 
+        total_votes = sum(results.values())
+
         self.ui.lblErrorMessage.setText(
-            f'Jessica: {results['Jessica']}\n'
-            f'Kwasi: {results['Kwasi']}\n'
-            f'Lauren: {results['Lauren']}\n'
-            f'Total Votes: '
-            f'{sum(results.values())}'
+            f'Results\n\n'
+            f'Jessica: {results["Jessica"]}\n'
+            f'Lauren: {results["Lauren"]}\n'
+            f'Kwasi: {results["Kwasi"]}\n'
+            f'Total Votes: {total_votes}'
         )
 
 app = QApplication(sys.argv)
