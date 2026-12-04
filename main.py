@@ -36,11 +36,11 @@ class Window(QWidget):
             if self.ui.radJessica.isChecked():
                 candidate = 'Jessica'
 
-            if self.ui.radKwasi.isChecked():
-                candidate = 'Kwasi'
-
-            if self.ui.radLauren.isChecked():
+            elif self.ui.radLauren.isChecked():
                 candidate = 'Lauren'
+
+            elif self.ui.radKwasi.isChecked():
+                candidate = 'Kwasi'
 
             else:
                 self.ui.lblErrorMessage.setText('Select a candidate')
